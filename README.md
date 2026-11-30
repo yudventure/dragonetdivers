@@ -25,6 +25,7 @@ npm run build && npm start
 Branch berawalan `wip/` tidak digabung otomatis; variabel repo `AUTO_MERGE=false` mematikannya untuk semua branch.
 
 Pengaturan GitHub, Hostinger, domain, dan MySQL: **[HOSTINGER-DEPLOY.md](./HOSTINGER-DEPLOY.md)**.
+Serah terima ke akun GitHub dan Hostinger milik pemilik: **[PINDAH-PEMILIK.md](./PINDAH-PEMILIK.md)**.
 
 ## Struktur
 

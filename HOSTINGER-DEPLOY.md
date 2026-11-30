@@ -1,6 +1,6 @@
 # Deploy ke Hostinger (Node.js Web App) + domain + MySQL
 
-Proyek ini Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + MySQL (`mysql2`), dijalankan sebagai server Node.js dengan `npm start`. Alurnya:
+Proyek ini Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + MySQL (`mysql2`), dijalankan sebagai server Node.js dengan `npm start`. Serah terima repo dan website ke akun GitHub dan Hostinger milik pemilik (akhir November 2026): **[PINDAH-PEMILIK.md](./PINDAH-PEMILIK.md)**. Alurnya:
 
 ```
 branch kerja ──push──► CI: test + build ──lulus──► merge otomatis ke main ──► deploy: build di Hostinger + cek /api/health ──► website tayang
@@ -28,13 +28,13 @@ Pengecualian:
 Tanpa token, cek **deploy** tetap hijau tetapi hanya memberi peringatan "Deploy Hostinger dilewati".
 
 1. hPanel akun hosting → ikon profil kanan atas → **Profile** → **API** ([hpanel.hostinger.com/profile/api](https://hpanel.hostinger.com/profile/api)) → buat token baru, mis. nama `github-dragonetdivers`. Salin token (hanya tampil sekali).
-2. github.com/yudventure/dragonetdivers → Settings → Secrets and variables → Actions → **New repository secret**: nama `HOSTINGER_API_TOKEN`, isi token tadi. Jangan tempel token di chat, issue, atau file di repo.
+2. Repo website ini di GitHub → Settings → Secrets and variables → Actions → **New repository secret**: nama `HOSTINGER_API_TOKEN`, isi token tadi. Jangan tempel token di chat, issue, atau file di repo.
 3. Opsional, tab **Variables** → `HOSTINGER_DOMAIN` = domain website di Hostinger (`dragonetdiversrajaampat.com`). Bila kosong, website dicari otomatis: website Node.js yang auto-deploy-nya terhubung ke repo ini, atau satu-satunya website Node.js di akun. Bila diisi, perbarui setiap kali domain website diganti.
 4. Tab **Actions** → **Deploy** → **Run workflow** untuk deploy pertama. Setelah itu deploy berjalan sendiri setiap merge ke `main`.
 
 Token berlaku untuk seluruh akun Hostinger. Bila bocor, hapus di halaman API hPanel dan buat yang baru.
 
-Pengaturan GitHub yang disarankan (sekali saja, di github.com/yudventure/dragonetdivers):
+Pengaturan GitHub yang disarankan (sekali saja, di repo website ini):
 
 | Pengaturan | Letak | Nilai |
 | --- | --- | --- |
@@ -43,10 +43,10 @@ Pengaturan GitHub yang disarankan (sekali saja, di github.com/yudventure/dragone
 
 ## 2. Buat Node.js Web App di hPanel
 
-Di akun Hostinger yang memegang paket **Business** (yang berisi thedampier.com, dll.):
+Di akun Hostinger yang menjalankan website (paket yang menyediakan Node.js Web App, mis. **Business**):
 
 1. **Websites → Buat website → Node.js Web App** → sumber **GitHub**.
-2. Izinkan akses ke repository `yudventure/dragonetdivers`, pilih branch **`main`**, direktori proyek **`.`** (folder yang berisi `package.json`).
+2. Izinkan akses ke repository `dragonetdivers` di akun GitHub pemegang repo, pilih branch **`main`**, direktori proyek **`.`** (folder yang berisi `package.json`).
 3. Pengaturan build:
 
    | Pengaturan | Nilai |
@@ -129,7 +129,7 @@ Paket, pesanan, dan pengaturan pembayaran disimpan di MySQL, jadi database (bagi
 
 Kalender reservasi, Tamu, Galeri foto & video, Kalender konten, Agen & mitra, Pegawai, Absensi, Slip gaji, Buku kas, dan Laba rugi & pajak menyimpan datanya di MySQL (tabel `admin_records`, `media`, dan `settings`, dibuat otomatis oleh migrasi 006). Tidak ada environment variable baru. Setiap modul punya tombol **Unduh Excel**.
 
-- **Paket & harga**: 34 paket dari daftar harga pemilik 2026 masuk otomatis sekali saat aplikasi pertama kali terhubung ke database (paket yang namanya sudah ada dilewati, paket yang kemudian dihapus tim tidak kembali). Panel **Daftar harga 2026** menampilkan isinya, dengan tombol **Tambahkan paket** untuk memasukkan lagi yang belum ada. Harga dan isi paket diubah di daftar paket yang sama dan langsung tampil di halaman layanan. Panel **Layanan di website** di halaman yang sama menampilkan atau menyimpan seluruh layanan (bawaan Oktober 2026: fun dive, trip pulau, dan dusk dive tampil, snorkeling dan kursus selam disimpan). Layanan yang disimpan hilang dari menu, beranda, dan footer, halamannya 404, dan paketnya tidak bisa dipesan, tetapi paket dan harganya tetap ada.
+- **Paket & harga**: 34 paket dari daftar harga pemilik 2026 masuk otomatis sekali saat aplikasi pertama kali terhubung ke database (paket yang namanya sudah ada dilewati, paket yang kemudian dihapus tim tidak kembali). Panel **Daftar harga 2026** menampilkan isinya, dengan tombol **Tambahkan paket** untuk memasukkan lagi yang belum ada. Harga dan isi paket diubah di daftar paket yang sama dan langsung tampil di halaman layanan. Panel **Layanan di website** di halaman yang sama menampilkan atau menyimpan seluruh layanan (bawaan Oktober 2026: fun dive, trip pulau, dan dusk dive tampil, snorkeling dan kursus selam disimpan; sejak 16 November 2026 kursus selam tampil lagi dengan halaman kursus SSI, jadi bawaannya tinggal snorkeling yang disimpan). Layanan yang disimpan hilang dari menu, beranda, dan footer, halamannya 404, dan paketnya tidak bisa dipesan, tetapi paket dan harganya tetap ada.
 - **Kalender reservasi**: pesanan website tampil otomatis, dan tiap tanggal menunjukkan tamu terisi dari kapasitasnya (mis. "Selam 12/30"). Tanggal yang ditutup (**Tutup tanggal ini**) dan **Kapasitas harian** (bawaan 30 tamu selam per hari) tampil di kalender tempat halaman layanan dan ditolak oleh checkout website bila penuh.
 - **Galeri foto & video**: **Tambah foto** menerima 1 sampai 40 foto sekaligus. Foto diperkecil dulu di perangkat (foto kamera 10 MB terkirim sekitar 0,5 MB), diunggah dengan progres, dan dicoba ulang otomatis bila koneksi putus; setelah semua terunggah, satu tombol menyimpan semuanya. Foto disimpan di database (diperkecil lagi di server), jadi tidak hilang saat situs dibangun ulang. Beranda menampilkan 12 foto dulu dengan tombol untuk melihat sisanya, jadi galeri yang besar tidak memperlambat halaman. Foto dengan ukuran petak Otomatis tersusun mosaik (besar, kecil, tinggi bergantian) dengan keterangan di kiri bawah foto. Begitu ada satu item yang tampil, galeri bawaan di beranda diganti. Halamannya memuat panduan ukuran foto dan video, pratinjau petak, dan peringatan bila foto terlalu kecil.
 - **Kontak, sosial & mata uang**: nomor WhatsApp, email publik, alamat, tautan Google Maps, dan akun Instagram, TikTok, Facebook, YouTube diisi tim di `/admin/kontak` dan langsung berlaku tanpa deploy ulang. Di halaman yang sama ada sakelar **Tampilkan pilihan dolar AS (USD)**: mati (bawaan) berarti semua harga di website hanya dalam Rupiah.
